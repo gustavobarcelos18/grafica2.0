@@ -122,3 +122,18 @@ Depois do redesenho:
 - O log de auditoria e a lista de backups estão vazios nas capturas; recapturar com conteúdo depois do redesenho.
 - O modal de correção mostra um nome fixo do HTML do ERP (limitação registrada na seção 5).
 - `npx playwright test`: 25 testes passando. Rode `npm run build` antes se houver um preview aberto, porque o Playwright o reaproveita.
+
+## 10. Revisão de qualidade (fase 6)
+
+`tests/qualidade.spec.ts` cobre parte dos critérios do blueprint:
+
+| Critério | Verificado | Não verificado |
+|---|---|---|
+| V13 acessibilidade | axe (WCAG 2.1 A/AA) sem violações nos modos estático, mobile e na carga inicial cinematográfica | Leitor de tela; contraste nos estados intermediários da animação |
+| V15 telas | 390, 768, 844×390, 1024×600, 1920 e equivalente a zoom 200%, sem overflow nem imagem quebrada; tela do sistema centralizada em seis resoluções | Aparelho real com toque |
+| V16 falhas | Mídia bloqueada e imagens lentas: título, CTA e texto permanecem | Rede lenta de ponta a ponta (JS e fontes) |
+| V17 peso | Carga inicial (registro em `evidence/landing/qualidade/peso-*.json`): cerca de 1,9 MB no desktop e 1,0 MB no mobile; capítulos 05–07 só carregam ao rolar | Lighthouse e trace de quadros |
+
+Corrigido nesta revisão:
+- A tela do sistema saía do centro e era cortada em janelas como 1536×730 e 1024×600 (a animação sobrescrevia o `translate` do CSS).
+- O hero e o capítulo 10 tinham o mesmo nome de região para leitores de tela.
