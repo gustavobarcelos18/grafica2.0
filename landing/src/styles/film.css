@@ -105,3 +105,43 @@ html.cine .passos li {
 html.cine .batidas { position: absolute; inset: 0; pointer-events: none; }
 html.cine .batida { position: absolute; left: 0; width: 1px; height: 1px; }
 html.cine .capitulo h2 { font-size: clamp(34px, 3.7vw, 64px); }
+
+/* ---------- Capítulo 03 · Produção ---------- */
+/* Sobrepõe a última tela da jornada anterior: a cena fixa exatamente quando a primeira se solta */
+html.cine .jornada-k { height: 640vh; margin-top: -100vh; pointer-events: none; }
+html.cine .jornada-k .palco { background: transparent; }
+html.cine .jornada-k .k-capitulo { pointer-events: auto; }
+.k-base { background: var(--bg); opacity: 0; }
+.k-mesa, .k-fio, .k-ui { opacity: 0; }
+html.cine .k-ui img { position: absolute; left: 0; top: 0; max-width: none; }
+.k-tela { height: 900px; }
+html.cine .k-ui .k-quadro, html.cine .k-ui .k-busca { width: 1440px; height: 900px; opacity: 0; }
+html.cine .k-ui .k-quadro:first-child { opacity: 1; }
+html.cine .k-ui .k-cartao {
+  width: 199px; height: 154px; opacity: 0; border-radius: 12px; transform-origin: 50% 50%;
+  box-shadow: 0 22px 44px rgba(5, 8, 12, .38), 0 0 0 3px var(--accent);
+}
+.k-realce { left: 971px; top: 160px; width: 240px; height: 50px; }
+html.cine .k-ui .k-impressa {
+  position: absolute; left: 50%; top: -6%; height: 112%; width: auto; max-width: none; opacity: 0;
+  translate: -50% 0; border-radius: 4px; background: #fff; box-shadow: 0 30px 90px rgba(5, 8, 12, .7);
+}
+html:not(.cine) .jornada-k .camadas { display: none; }
+
+/* ---------- Capítulos 04 a 08 (motor genérico) ---------- */
+html.cine .jornada-s { height: calc(200vh + var(--passos) * 75vh); }
+html.cine .s-figuras { display: none; }
+html.cine .k-ui img.s-quadro { width: 100%; height: auto; opacity: 0; }
+
+/* ---------- 09 Diferenciais e 10 Demonstração ---------- */
+.fecho {
+  position: relative; z-index: 6; display: flex; align-items: center; min-height: 80vh;
+  padding: clamp(80px, 10vw, 140px) var(--margem);
+  background: linear-gradient(90deg, rgba(12, 18, 25, .94) 0%, rgba(12, 18, 25, .78) 50%, rgba(12, 18, 25, .35) 100%), var(--fecho-img) center / cover;
+}
+.fecho-dif { --fecho-img: url('../../public/media/scenes/m02-1920.webp'); }
+.fecho-fim { --fecho-img: url('../../public/media/hero/h01-1920.webp'); min-height: 100svh; }
+.fecho h2 {
+  margin: 0; max-width: 14ch; font-family: var(--f-display); font-weight: 700; line-height: .95;
+  font-size: clamp(40px, 6vw, 108px); text-wrap: balance;
+}

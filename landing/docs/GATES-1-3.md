@@ -94,3 +94,31 @@ node scripts/record.mjs                  # vídeo com rolagem real → evidence/
 ```
 
 Para a captura do ERP (Gate 1), use `ERP_SANDBOX_URL=http://127.0.0.1:4310 SANDBOX_CREDS=… node scripts/capture-erp.mjs` com uma sandbox isolada. O script se recusa a rodar em hosts que não sejam `127.0.0.1`, na porta 3300 ou sem o cabeçalho `SANDBOX`.
+
+## 7. Capítulo 03 — Produção (em avaliação)
+
+- Gates 1–3 aprovados visualmente pela responsável; este capítulo ainda não.
+- Cena própria (`#jornada-producao`, `src/motion/producao.ts`), com linha do tempo independente: a jornada aprovada não mudou de ritmo.
+- Sete passos: quadro, busca pela OS, quatro mudanças de etapa e impressão da OS.
+- As telas são capturas reais U02 do Gate 1. O cartão em movimento é um recorte da captura, que ilustra o arrastar e soltar.
+- Sem assets novos no Runway. O fundo reaproveita o M02.
+- `npx playwright test`: 19 testes passando.
+
+## 8. LEMBRETE — as telas do sistema vão mudar
+
+O visual e as seções do ERP serão redesenhados. Todas as capturas usadas na landing são **provisórias**.
+
+Depois do redesenho:
+- [ ] Recapturar em sandbox isolada, com dados fictícios (`scripts/capture-erp.mjs`, ajustando os seletores).
+- [ ] Gerar de novo `public/media/ui/` (`scripts/process-media.mjs`, incluindo o recorte do cartão).
+- [ ] Atualizar `src/data/u01-boxes.json` e as posições do cartão em `src/motion/producao.ts`.
+- [ ] Revisar textos, nomes de seções e etapas e a lista de recursos em `index.html`.
+- [ ] Rodar os testes e conferir os frames visualmente.
+
+## 9. Capítulos 04 a 10 (em avaliação, com telas provisórias)
+
+- 04 a 08 usam o motor genérico `src/motion/capitulos.ts`: um passo (`li`) por figura, sem coordenadas medidas. Para trocar uma tela, substitua o arquivo em `public/media/ui/` e revise a legenda no `index.html`. O item da seção 8 sobre `u01-boxes.json` e posições do cartão vale só para os capítulos 02 e 03.
+- 09 (diferenciais) e 10 (demonstração) são seções sem palco fixo. O CTA é "Rever funcionalidades", porque ainda não há destino comercial definido.
+- O log de auditoria e a lista de backups estão vazios nas capturas; recapturar com conteúdo depois do redesenho.
+- O modal de correção mostra um nome fixo do HTML do ERP (limitação registrada na seção 5).
+- `npx playwright test`: 25 testes passando. Rode `npm run build` antes se houver um preview aberto, porque o Playwright o reaproveita.

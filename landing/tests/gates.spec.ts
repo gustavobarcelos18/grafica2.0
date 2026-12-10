@@ -140,7 +140,7 @@ test.describe('Gate 3 — Hero → Papel → Atendimento', () => {
     await expect(page.locator('html')).not.toHaveClass(/cine/);
     expect(await page.evaluate(() => getComputedStyle(document.querySelector('.palco')!).position)).not.toBe('sticky');
     for (const t of ['Cliente e contato no mesmo cadastro.', 'Número da OS gerado automaticamente.']) await expect(page.locator('.passos').getByText(t)).toBeVisible();
-    await expect(page.locator('.cap-figura img')).toBeVisible();
+    for (const img of await page.locator('.cap-figura img').all()) await expect(img).toBeVisible();
     await page.screenshot({ path: `${EV}/tests/reduzido-1440.png`, fullPage: true });
     await ctx.close();
   });
@@ -208,4 +208,88 @@ test.describe('Gate 3 — Hero → Papel → Atendimento', () => {
       expect(sw).toBeLessThanOrEqual(w);
     });
   }
+});
+
+test.describe('Capítulo 03 — Produção', () => {
+  const irProducao = async (page: Page, p: number) => {
+    await page.evaluate((p) => (window as unknown as { __epaProducao: Epa }).__epaProducao.irPara(p), p);
+    await page.waitForTimeout(900);
+  };
+  const estadoProducao = (page: Page) => page.evaluate(() => {
+    const visivel = (s: string) => [...document.querySelectorAll(s)].map((e) => Number(getComputedStyle(e).opacity) > 0.5);
+    return {
+      passo: visivel('.k-passos li').lastIndexOf(true) + 1,
+      etapa: visivel('.k-quadro').lastIndexOf(true) + 1,
+      impressa: visivel('.k-impressa')[0],
+    };
+  });
+
+  test('a OS percorre as cinco etapas, ida e volta', async ({ page }) => {
+    const { erros } = await abrir(page);
+    await page.mouse.wheel(0, 2);
+    await page.waitForLoadState('networkidle');
+    // meio de cada um dos sete passos
+    const esperado = [[0.23, 1, 1], [0.32, 2, 1], [0.44, 3, 2], [0.54, 4, 3], [0.64, 5, 4], [0.74, 6, 5], [0.85, 7, 5]];
+    for (const [p, passo, etapa] of [...esperado, ...[...esperado].reverse()]) {
+      await irProducao(page, p);
+      expect(await estadoProducao(page), `p=${p}`).toEqual({ passo, etapa, impressa: passo === 7 });
+      await page.screenshot({ path: `${EV}/tests/producao-passo-${passo}.png` });
+    }
+    expect(erros).toEqual([]);
+  });
+
+  test('âncora #producao posiciona no capítulo', async ({ page }) => {
+    await abrir(page, '/#producao');
+    await page.waitForTimeout(1200);
+    await expect(page.getByRole('heading', { name: 'Precisão em cada etapa.' })).toBeVisible();
+  });
+});
+
+test('Capítulo 03 — cartão e folha da OS mantêm o tamanho próprio', async ({ page }) => {
+  await abrir(page);
+  await page.mouse.wheel(0, 2);
+  await page.waitForLoadState('networkidle');
+  const medidas = await page.evaluate(() => {
+    const e = (s: string) => document.querySelector<HTMLElement>(s)!;
+    return { cartao: e('.k-cartao').offsetWidth, folha: e('.k-impressa').offsetWidth, moldura: e('.k-moldura').offsetWidth };
+  });
+  expect(medidas.cartao).toBe(199);
+  expect(medidas.folha).toBeLessThan(medidas.moldura * 0.8);
+});
+
+test.describe('Capítulos 04 a 10', () => {
+  const capitulos = { lancamento: 3, historico: 3, gestao: 2, equipe: 1, configuracoes: 4 };
+
+  for (const [id, n] of Object.entries(capitulos)) {
+    test(`${id}: cada passo mostra a própria tela, ida e volta`, async ({ page }) => {
+      const { erros } = await abrir(page);
+      const indices = [...Array(n).keys()];
+      for (const i of [...indices, ...[...indices].reverse()]) {
+        await page.evaluate(([id, p]) => (window as unknown as { __epaCap: Record<string, Epa> }).__epaCap[id as string].irPara(p as number),
+          [id, 0.13 + (i + 0.6) * (0.77 / n)] as const);
+        await page.waitForTimeout(900);
+        const estado = await page.evaluate((id) => {
+          const j = document.getElementById(`${id}-conteudo`)!.closest('.jornada-s')!;
+          const visivel = (s: string) => [...j.querySelectorAll(s)].map((e) => Number(getComputedStyle(e).opacity) > 0.5).lastIndexOf(true) + 1;
+          const imgs = [...j.querySelectorAll<HTMLImageElement>('.s-quadro')];
+          return { passo: visivel('.passos li'), tela: visivel('.s-quadro'), carregada: imgs.every((im) => im.naturalWidth > 0) };
+        }, id);
+        expect(estado, `${id} passo ${i + 1}`).toEqual({ passo: i + 1, tela: i + 1, carregada: true });
+        await page.screenshot({ path: `${EV}/tests/${id}-${i + 1}.png` });
+      }
+      expect(erros).toEqual([]);
+    });
+  }
+
+  test('fechamento: diferenciais e CTA que funciona', async ({ page }) => {
+    await abrir(page, '/#demonstracao');
+    await page.waitForTimeout(800);
+    await expect(page.getByRole('link', { name: 'Rever funcionalidades' })).toBeVisible();
+    await page.screenshot({ path: `${EV}/tests/fecho-10.png` });
+    await page.locator('#diferenciais').scrollIntoViewIfNeeded();
+    await page.screenshot({ path: `${EV}/tests/fecho-09.png` });
+    await page.getByRole('link', { name: 'Rever funcionalidades' }).click();
+    await page.waitForTimeout(1200);
+    await expect(page.getByRole('heading', { name: 'Tudo começa com um pedido.' })).toBeVisible();
+  });
 });

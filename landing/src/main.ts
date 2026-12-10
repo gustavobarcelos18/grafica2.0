@@ -13,6 +13,8 @@ import './styles/film.css';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import boxes from './data/u01-boxes.json';
+import { iniciarProducao } from './motion/producao';
+import { iniciarCapitulos } from './motion/capitulos';
 
 type Caixa = { x: number; y: number; w: number; h: number };
 const root = document.documentElement;
@@ -37,7 +39,7 @@ const cine = root.classList.contains('cine');
 if (!cine) {
   /* Mobile / tablet / movimento reduzido: conteúdo estático, revelação leve (exceto reduzido) */
   if (!root.classList.contains('reduced') && 'IntersectionObserver' in window) {
-    const alvos = $$('.capitulo > *, .modulos > div, .diferenciais li');
+    const alvos = $$('.capitulo > *, .modulos > div, .fecho-in > *');
     alvos.forEach((a) => a.classList.add('revela'));
     const io = new IntersectionObserver((ents) => {
       ents.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('visivel'); io.unobserve(e.target); } });
@@ -46,6 +48,8 @@ if (!cine) {
   }
 } else {
   iniciarFilme();
+  iniciarProducao();
+  iniciarCapitulos();
 }
 
 function iniciarFilme() {
@@ -131,7 +135,7 @@ function iniciarFilme() {
 
   /* ---------- Timeline (progresso 0 → 1 = topo → fim da jornada) ---------- */
   const deslocamento = $('#deforma-papel feDisplacementMap');
-  const passos = $$('.passos li');
+  const passos = $$('#jornada .passos li');
   const moldura = $('.moldura')!;
   const centroFolha = () => ({ x: innerWidth * 0.66, y: innerHeight * 0.68 }); // folha sobre a mesa (M02)
   // Posição de repouso da moldura (CSS, sem transformação do GSAP): calculada pelo layout, não pelo rect
@@ -145,6 +149,8 @@ function iniciarFilme() {
   medirMoldura();
 
   const tl = gsap.timeline({ defaults: { ease: 'none' }, paused: true });
+  const escopo = gsap.context(() => {}, jornada);
+  escopo.add(() => {
 
   // 0.04–0.12 — texto do hero sai
   tl.to('.hero-texto', { autoAlpha: 0, y: -60, duration: 0.08, ease: 'power1.in' }, 0.04)
@@ -223,6 +229,7 @@ function iniciarFilme() {
     .set('.cam-folha-wipe', { autoAlpha: 0 }, 0.982)
     .to('.cam-fio', { scaleX: 0, autoAlpha: 0, duration: 0.018, ease: 'power2.in' }, 0.982)
     .set({}, {}, 1);
+  });
 
   const st = ScrollTrigger.create({
     trigger: jornada,

@@ -70,6 +70,111 @@
     "kb": 110.5
   },
   {
+    "saida": "ui/u02-etapa-1.webp",
+    "dimensoes": "1920x1200",
+    "kb": 93.4
+  },
+  {
+    "saida": "ui/u02-etapa-2.webp",
+    "dimensoes": "1920x1200",
+    "kb": 93.5
+  },
+  {
+    "saida": "ui/u02-etapa-3.webp",
+    "dimensoes": "1920x1200",
+    "kb": 93.6
+  },
+  {
+    "saida": "ui/u02-etapa-4.webp",
+    "dimensoes": "1920x1200",
+    "kb": 93.6
+  },
+  {
+    "saida": "ui/u02-etapa-5.webp",
+    "dimensoes": "1920x1200",
+    "kb": 93.6
+  },
+  {
+    "saida": "ui/u02-busca.webp",
+    "dimensoes": "1920x1200",
+    "kb": 65.7
+  },
+  {
+    "saida": "ui/u02-cartao.webp",
+    "dimensoes": "398x308",
+    "kb": 15.3
+  },
+  {
+    "saida": "ui/u02-os-impressa.webp",
+    "dimensoes": "1100x1207",
+    "kb": 64.2
+  },
+  {
+    "saida": "ui/u03-a.webp",
+    "dimensoes": "1920x1200",
+    "kb": 130.5
+  },
+  {
+    "saida": "ui/u03-b.webp",
+    "dimensoes": "1920x1200",
+    "kb": 129.5
+  },
+  {
+    "saida": "ui/u03-c.webp",
+    "dimensoes": "1920x1200",
+    "kb": 129
+  },
+  {
+    "saida": "ui/u04-a.webp",
+    "dimensoes": "1920x1200",
+    "kb": 148.1
+  },
+  {
+    "saida": "ui/u04-b.webp",
+    "dimensoes": "1920x1200",
+    "kb": 148.2
+  },
+  {
+    "saida": "ui/u04-c.webp",
+    "dimensoes": "1920x1200",
+    "kb": 47.2
+  },
+  {
+    "saida": "ui/u05-a.webp",
+    "dimensoes": "1920x1200",
+    "kb": 115.3
+  },
+  {
+    "saida": "ui/u05-b.webp",
+    "dimensoes": "1920x2379",
+    "kb": 186.5
+  },
+  {
+    "saida": "ui/u06-a.webp",
+    "dimensoes": "1920x1200",
+    "kb": 86.4
+  },
+  {
+    "saida": "ui/u07-a.webp",
+    "dimensoes": "1920x1200",
+    "kb": 96.7
+  },
+  {
+    "saida": "ui/u07-b.webp",
+    "dimensoes": "1920x1200",
+    "kb": 63.3
+  },
+  {
+    "saida": "ui/u07-c.webp",
+    "dimensoes": "1920x1200",
+    "kb": 41
+  },
+  {
+    "saida": "ui/u07-d.webp",
+    "dimensoes": "1920x1200",
+    "kb": 62.3
+  },
+  {
     "saida": "layers/paper-2560.webp",
     "dimensoes": "2560x1440",
     "kb": 64.1
