@@ -48,8 +48,6 @@ const JOBS = [
   ['evidence/erp/U07-c-config-auditoria.png', 'ui/u07-c.webp', 1920, 'webp', 0.9],
   ['evidence/erp/U07-d-config-backups.png', 'ui/u07-d.webp', 1920, 'webp', 0.9],
   // Camadas recortadas (máscaras) quando existirem
-  ['assets-src/L-paper.png', 'layers/paper-2560.webp', 2560, 'webp', 0.85],
-  ['assets-src/L-rollers.png', 'layers/rollers-2560.webp', 2560, 'webp', 0.85],
 ];
 
 const browser = await chromium.launch();

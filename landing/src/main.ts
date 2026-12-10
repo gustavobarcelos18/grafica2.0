@@ -81,7 +81,6 @@ function iniciarFilme() {
       img.src = img.dataset.src!;
       img.removeAttribute('data-src');
     });
-    root.style.setProperty('--mascara-rolos', `url("${urlDe('./media/layers/rollers-2560.webp')}")`);
     root.style.setProperty('--img-wipe', `url("${urlDe('./media/scenes/m01-1920.webp')}")`);
   };
   let carregado = false;
@@ -134,7 +133,6 @@ function iniciarFilme() {
   };
 
   /* ---------- Timeline (progresso 0 → 1 = topo → fim da jornada) ---------- */
-  const deslocamento = $('#deforma-papel feDisplacementMap');
   const passos = $$('#jornada .passos li');
   const moldura = $('.moldura')!;
   const centroFolha = () => ({ x: innerWidth * 0.66, y: innerHeight * 0.68 }); // folha sobre a mesa (M02)
@@ -156,24 +154,17 @@ function iniciarFilme() {
   tl.to('.hero-texto', { autoAlpha: 0, y: -60, duration: 0.08, ease: 'power1.in' }, 0.04)
     .to('.role', { autoAlpha: 0, duration: 0.04 }, 0.03);
 
-  // 0.06–0.30 — dolly até o nip: camadas com velocidades diferentes (profundidade)
+  // 0.06–0.30 — dolly até o nip (só o fundo: camadas recortadas ampliadas travavam a rolagem)
   tl.to('.cam-fundo', { scale: 2.35, duration: 0.24, ease: 'power2.in' }, 0.06)
-    .to('.cam-rolos', { scale: 2.5, duration: 0.24, ease: 'power2.in' }, 0.06)
-    .to('.cam-papel', { scale: 2.9, yPercent: 6, xPercent: -3, duration: 0.24, ease: 'power2.in' }, 0.06)
-    .fromTo('.cam-rolos .brilho', { opacity: 0, backgroundPositionY: '0px' }, { opacity: 0.9, backgroundPositionY: '1680px', duration: 0.24 }, 0.06)
     .fromTo('.cam-luz', { opacity: 0, '--luz-x': '80%', '--luz-y': '40%' }, { opacity: 1, '--luz-x': '74%', '--luz-y': '62%', duration: 0.2 }, 0.08)
     .to('.cam-vinheta', { opacity: 1, duration: 0.2 }, 0.08);
-  if (deslocamento) {
-    tl.fromTo(deslocamento, { attr: { scale: 0 } }, { attr: { scale: 22 }, duration: 0.12, ease: 'sine.in' }, 0.1)
-      .to(deslocamento, { attr: { scale: 4 }, duration: 0.1, ease: 'sine.out' }, 0.22);
-  }
 
   // 0.24–0.32 — macro do papel (M01) toma o quadro
   // Oclusão, não dissolve: a folha "cresce" a partir da saída dos rolos e cobre o quadro
   tl.set('.cam-macro', { autoAlpha: 1, clipPath: 'polygon(74% 55%, 84% 53%, 80% 63%, 70% 65%)' }, 0.235)
     .fromTo('.cam-macro', { scale: 1.45 }, { scale: 1.05, duration: 0.085, ease: 'power2.out' }, 0.235)
     .to('.cam-macro', { clipPath: 'polygon(-25% -30%, 135% -40%, 125% 130%, -35% 140%)', duration: 0.07, ease: 'expo.in' }, 0.24)
-    .to(['.cam-fundo', '.cam-rolos', '.cam-papel', '.cam-luz'], { autoAlpha: 0, duration: 0.01 }, 0.31);
+    .to(['.cam-fundo', '.cam-luz'], { autoAlpha: 0, duration: 0.01 }, 0.31);
 
   // 0.32–0.42 — match cut: o recorte da folha encolhe até a folha sobre a mesa (M02)
   tl.set('.cam-mesa', { autoAlpha: 1 }, 0.32)
@@ -235,7 +226,7 @@ function iniciarFilme() {
     trigger: jornada,
     start: 'top top',
     end: 'bottom bottom',
-    scrub: 0.5,
+    scrub: 0.2,
     animation: tl,
     invalidateOnRefresh: true,
   });

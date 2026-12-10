@@ -51,8 +51,6 @@
               <img src="./media/hero/h01-1920.jpg" alt="" width="1920" height="1080" fetchpriority="high" decoding="async" />
             </picture>
           </div>
-          <div class="cam cam-rolos"><img data-src="./media/layers/rollers-2560.webp" alt="" width="2560" height="1440" /><div class="brilho"></div></div>
-          <div class="cam cam-papel"><img data-src="./media/layers/paper-2560.webp" alt="" width="2560" height="1440" /></div>
           <div class="cam cam-luz"></div>
           <div class="cam cam-vinheta"></div>
           <div class="cam cam-mesa"><img data-src="./media/scenes/m02-1920.webp" alt="" width="1920" height="1080" /></div>
@@ -331,12 +329,5 @@
     <p>EPA — Controle de produção gráfica</p>
   </footer>
   <button type="button" class="btn-movimento" aria-pressed="false">Reduzir movimento</button>
-
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <filter id="deforma-papel" x="-5%" y="-5%" width="110%" height="110%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.0035 0.009" numOctaves="2" seed="7" />
-      <feDisplacementMap in="SourceGraphic" scale="0" xChannelSelector="R" yChannelSelector="G" />
-    </filter>
-  </svg>
 </body>
 </html>

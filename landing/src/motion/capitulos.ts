@@ -89,7 +89,7 @@ export function iniciarCapitulos() {
 
     const st = ScrollTrigger.create({
       trigger: jornada, start: 'top top', end: 'bottom bottom',
-      scrub: 0.5, animation: tl, invalidateOnRefresh: true,
+      scrub: 0.2, animation: tl, invalidateOnRefresh: true,
     });
     ScrollTrigger.addEventListener('refreshInit', posicionar);
     posicionar();

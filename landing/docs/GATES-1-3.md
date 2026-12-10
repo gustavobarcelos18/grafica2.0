@@ -137,3 +137,12 @@ Depois do redesenho:
 Corrigido nesta revisão:
 - A tela do sistema saía do centro e era cortada em janelas como 1536×730 e 1024×600 (a animação sobrescrevia o `translate` do CSS).
 - O hero e o capítulo 10 tinham o mesmo nome de região para leitores de tela.
+
+## 11. Desempenho da rolagem e hero centralizado
+
+Substitui, onde divergir, as seções 3, 4 e 5.
+
+- **Camadas recortadas removidas:** o zoom do hero usa só a imagem de fundo. Saíram os rolos, o papel, o brilho e a deformação SVG, que travavam a rolagem rápida. Os originais continuam em `assets-src/`.
+- **`scrub` de 0,5 para 0,2** nas três linhas do tempo.
+- **Medição** (Chromium automatizado com GPU Intel UHD 770, 1920×1080, mediana de 5 rodadas, trecho hero → atendimento): 95% dos quadros em até 10 ms (antes 40), pior quadro 50 ms (antes 160), quadros acima de 25 ms 0,8% (antes 7,8%). Atraso após parar a rolagem: 0,2 s (antes 0,4).
+- **Hero centralizado** a pedido da responsável, diferente de `HERO_APROVADO.png` (texto à esquerda). Há um escurecimento atrás do texto.
