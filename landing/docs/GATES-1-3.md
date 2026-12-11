@@ -146,3 +146,10 @@ Substitui, onde divergir, as seções 3, 4 e 5.
 - **`scrub` de 0,5 para 0,2** nas três linhas do tempo.
 - **Medição** (Chromium automatizado com GPU Intel UHD 770, 1920×1080, mediana de 5 rodadas, trecho hero → atendimento): 95% dos quadros em até 10 ms (antes 40), pior quadro 50 ms (antes 160), quadros acima de 25 ms 0,8% (antes 7,8%). Atraso após parar a rolagem: 0,2 s (antes 0,4).
 - **Hero centralizado** a pedido da responsável, diferente de `HERO_APROVADO.png` (texto à esquerda). Há um escurecimento atrás do texto.
+
+## 12. Trilha de capítulos (em avaliação)
+
+- Marcadores à direita, só em telas a partir de 1024×600: salto direto para cada capítulo e destaque do atual. O nome aparece com o mouse ou o foco (`src/trilha.ts`).
+- Corrigido: no modo cinematográfico, `#inicio` (inclusive o logo "EPA") não voltava ao topo, porque apontava para uma seção presa no palco.
+- Teste de 320 px incluído em V15.
+- `npx playwright test`: 50 testes passando.

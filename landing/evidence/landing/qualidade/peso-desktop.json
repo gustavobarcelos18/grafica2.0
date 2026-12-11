@@ -10,7 +10,7 @@
       "kb": 85
     },
     {
-      "url": "/assets/index-BF--f8KP.css",
+      "url": "/assets/index-CHCqhSYi.css",
       "kb": 4
     },
     {
@@ -22,7 +22,7 @@
       "kb": 85
     },
     {
-      "url": "/assets/index-C9gMaesW.js",
+      "url": "/assets/index-vqHuZZIU.js",
       "kb": 48
     },
     {
@@ -34,11 +34,15 @@
       "kb": 23
     },
     {
+      "url": "/assets/inter-latin-600-normal-LgqL8muc.woff2",
+      "kb": 24
+    },
+    {
       "url": "/assets/inter-latin-800-normal-BYj_oED-.woff2",
       "kb": 24
     },
     {
-      "url": "/assets/inter-latin-600-normal-LgqL8muc.woff2",
+      "url": "/assets/inter-latin-500-normal-Cerq10X2.woff2",
       "kb": 24
     },
     {
@@ -50,28 +54,24 @@
       "kb": 14
     },
     {
-      "url": "/assets/inter-latin-300-normal-BVlfKGgI.woff2",
-      "kb": 23
-    },
-    {
-      "url": "/assets/inter-latin-500-normal-Cerq10X2.woff2",
-      "kb": 24
-    },
-    {
       "url": "/assets/barlow-condensed-latin-600-normal-DepVgxBB.woff2",
       "kb": 22
+    },
+    {
+      "url": "/assets/inter-latin-300-normal-BVlfKGgI.woff2",
+      "kb": 23
     },
     {
       "url": "/media/scenes/m02-1920.webp",
       "kb": 93
     },
     {
-      "url": "/media/ui/u02-etapa-1.webp",
-      "kb": 93
-    },
-    {
       "url": "/media/scenes/m01-1920.webp",
       "kb": 82
+    },
+    {
+      "url": "/media/ui/u02-etapa-1.webp",
+      "kb": 93
     },
     {
       "url": "/media/ui/u01-atendimento-preenchido.webp",
@@ -90,20 +90,20 @@
       "kb": 94
     },
     {
-      "url": "/media/ui/u02-etapa-5.webp",
-      "kb": 94
+      "url": "/media/ui/u02-busca.webp",
+      "kb": 66
     },
     {
       "url": "/media/ui/u02-etapa-4.webp",
       "kb": 94
     },
     {
-      "url": "/media/ui/u02-busca.webp",
-      "kb": 66
-    },
-    {
       "url": "/media/ui/u02-cartao.webp",
       "kb": 15
+    },
+    {
+      "url": "/media/ui/u02-etapa-5.webp",
+      "kb": 94
     },
     {
       "url": "/media/ui/u02-os-impressa.webp",

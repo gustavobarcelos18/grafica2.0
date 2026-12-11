@@ -176,6 +176,28 @@ html:not(.cine) .batidas { display: none; }
 .diferenciais li { padding-left: 22px; position: relative; }
 .diferenciais li::before { content: ''; position: absolute; left: 0; top: .72em; width: 10px; height: 2px; background: var(--accent); }
 
+/* Trilha de capítulos: rótulo aparece ao passar o mouse ou focar */
+.trilha { display: none; position: fixed; right: 6px; top: 50%; transform: translateY(-50%); z-index: 40; }
+.trilha ol { list-style: none; margin: 0; padding: 0; }
+.trilha a {
+  display: flex; justify-content: flex-end; align-items: center; position: relative;
+  width: 28px; height: 28px; text-decoration: none;
+}
+.trilha a::after {
+  content: ''; width: 10px; height: 3px; margin-right: 6px; border-radius: 2px;
+  background: var(--muted); box-shadow: 0 0 0 1px rgba(5, 8, 12, .6);
+  transition: width .2s ease, background-color .2s ease;
+}
+.trilha a:hover::after, .trilha a:focus-visible::after { width: 18px; background: var(--text); }
+.trilha a[aria-current]::after { width: 18px; background: var(--accent); }
+.trilha span {
+  position: absolute; right: 100%; white-space: nowrap; pointer-events: none;
+  padding: 4px 10px; border-radius: 6px; background: var(--surface); border: 1px solid var(--border);
+  font: 500 13px/1.4 var(--f-body); color: var(--text); opacity: 0;
+}
+.trilha a:hover span, .trilha a:focus-visible span { opacity: 1; }
+@media (min-width: 1024px) and (min-height: 600px) { .trilha { display: block; } }
+
 .rodape {
   border-top: 1px solid var(--steel); padding: 28px var(--margem) 96px; color: var(--muted); font-size: 14px;
 }

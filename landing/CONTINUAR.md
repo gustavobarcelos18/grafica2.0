@@ -14,7 +14,7 @@ npx playwright test                # rode o build antes se houver um preview abe
 ## Onde parou (10/12/2026)
 
 - Gates 1 a 3 (hero, papel, atendimento): visual aprovado.
-- Capítulos 03 a 10: implementados, aguardando avaliação. 46 testes passando.
+- Capítulos 03 a 10: implementados, aguardando avaliação. Trilha de capítulos no desktop (seção 12 do documento). 50 testes passando.
 - Detalhes, decisões e limitações: [docs/GATES-1-3.md](docs/GATES-1-3.md).
 - Plano original: `docs/blueprint/` (comece por `MASTER_PROMPT.md`).
 

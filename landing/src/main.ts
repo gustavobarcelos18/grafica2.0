@@ -15,6 +15,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import boxes from './data/u01-boxes.json';
 import { iniciarProducao } from './motion/producao';
 import { iniciarCapitulos } from './motion/capitulos';
+import { iniciarTrilha } from './trilha';
 
 type Caixa = { x: number; y: number; w: number; h: number };
 const root = document.documentElement;
@@ -51,16 +52,23 @@ if (!cine) {
   iniciarProducao();
   iniciarCapitulos();
 }
+iniciarTrilha(cine);
 
 function iniciarFilme() {
   gsap.registerPlugin(ScrollTrigger);
 
-  /* ---------- Âncora "#atendimento" aponta para o ponto certo da narrativa ---------- */
-  const secAt = $('#atendimento');
-  if (secAt) secAt.id = 'atendimento-conteudo';
+  /* ---------- Âncoras apontam para o ponto certo da narrativa ----------
+     As seções ficam presas no palco, então rolar até elas não move a página: o id passa à batida. */
   const jornada = $('#jornada')!;
-  const batidas = $$('.batida');
-  batidas.forEach((b) => { if (b.dataset.batida === 'atendimento') b.id = 'atendimento'; });
+  const batidas = $$('.batida', jornada);
+  for (const id of ['inicio', 'atendimento']) {
+    const secao = document.getElementById(id);
+    const batida = batidas.find((b) => b.dataset.batida === id);
+    if (secao && batida) {
+      secao.id = id + '-conteudo';
+      batida.id = id;
+    }
+  }
   const posicionarBatidas = () => {
     const H = jornada.offsetHeight, vh = innerHeight;
     batidas.forEach((b) => { b.style.top = `${Number(b.dataset.p) * (H - vh)}px`; });

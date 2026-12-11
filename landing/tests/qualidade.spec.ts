@@ -48,7 +48,7 @@ test.describe('V13 — acessibilidade automática', () => {
 
 test.describe('V15 — telas e zoom', () => {
   for (const [nome, width, height] of [
-    ['mobile-390', 390, 844], ['paisagem-844', 844, 390], ['tablet-768', 768, 1024],
+    ['mobile-320', 320, 700], ['mobile-390', 390, 844], ['paisagem-844', 844, 390], ['tablet-768', 768, 1024],
     ['zoom200', 720, 450], ['baixo-1024x600', 1024, 600], ['largo-1920', 1920, 1080],
   ] as const) {
     test(`${nome}: sem overflow e sem imagem quebrada`, async ({ page }) => {
